@@ -6,93 +6,113 @@
   <title>TSim Lab, IIT Roorkee</title>
   <meta name="description" content="TSim Lab is a transport research lab in the Department of Civil Engineering, IIT Roorkee, working on transport simulation, traffic data and intelligent transportation systems.">
   <link rel="icon" href="assets/iitr-logo.jpg">
-  <style>
-    :root {
-      --bg: #f6f7f9; --surface: #ffffff; --text: #17202b; --muted: #5b6776;
-      --border: #dde2e8; --accent: #0b5c7a; --accent-text: #ffffff; --accent-soft: #e3f0f5;
-      --radius: 8px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        color-scheme: dark;
-        --bg: #11161c; --surface: #1a212a; --text: #e7ecf2; --muted: #9aa7b6;
-        --border: #2c3642; --accent: #5fb8d6; --accent-text: #08222c; --accent-soft: #17323d;
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/dark.css" media="(prefers-color-scheme: dark)" id="dark-palette">
+  <script>
+    // Restore the chosen palette before the page paints. Otherwise follow the OS.
+    try {
+      const theme = localStorage.getItem('tsim-theme');
+      if (theme === 'light' || theme === 'dark') {
+        document.getElementById('dark-palette').media = theme === 'dark' ? 'all' : 'not all';
       }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    a { color: var(--accent); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-
-    header { background: var(--surface); border-bottom: 1px solid var(--border); }
-    header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
-    .brand img { width: 48px; height: 48px; border-radius: 50%; background: #fff; }
-    .brand small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
-    nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-    nav a { text-decoration: none; font-weight: 500; }
-
-    .hero { background: var(--accent-soft); border-bottom: 1px solid var(--border); padding: 52px 0 44px; }
-    .hero h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; }
-    .hero p { margin: 0 0 10px; max-width: 62ch; font-size: 1.08rem; color: var(--muted); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-    .btn { display: inline-block; padding: 10px 16px; border-radius: var(--radius); background: var(--accent); color: var(--accent-text); font-weight: 600; text-decoration: none; }
-    .btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-
-    section { padding-top: 44px; }
-    h2 { margin: 0 0 6px; font-size: 1.4rem; }
-    .sub { margin: 0 0 18px; color: var(--muted); max-width: 65ch; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
-    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
-    .card .links { font-size: 0.9rem; }
-    .card .links a { display: inline-block; margin-right: 12px; }
-    .areas { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-    .areas li { padding: 7px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-weight: 500; font-size: 0.95rem; }
-    dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 0; }
-    dt { color: var(--muted); }
-    dd { margin: 0; overflow-wrap: anywhere; }
-
-    footer { margin-top: 52px; padding: 24px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
-  </style>
+    } catch {}
+  </script>
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="bus" viewBox="0 0 24 24">
+      <rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 7h16M4 14h16M7 19v2m10-2v2M8 16.5h.1m7.9 0h.1M12 7v7"/>
+    </symbol>
+    <symbol id="route" viewBox="0 0 24 24">
+      <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H18a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h10.5"/>
+    </symbol>
+    <!-- Font Awesome Free by Fonticons, Inc. (CC BY 4.0), see THIRD_PARTY.md -->
+    <symbol id="github" viewBox="0 0 512 512">
+      <path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/>
+    </symbol>
+  </svg>
+  <div class="progress" aria-hidden="true"></div>
   <header>
-    <div class="wrap">
+    <div class="toolbar">
       <a class="brand" href="#top">
         <img src="assets/iitr-logo.jpg" alt="Indian Institute of Technology Roorkee" width="48" height="48">
         <span>TSim Lab<small>Department of Civil Engineering, IIT Roorkee</small></span>
       </a>
-      <nav aria-label="Sections">
+      <button type="button" class="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="sections" hidden>
+        <span></span>
+      </button>
+      <nav id="sections" aria-label="Sections">
         <a href="#work">What we do</a>
         <a href="#research">Research areas</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="controls" hidden>
+        <button type="button" class="motion" aria-pressed="false" aria-label="Pause animations" title="Pause animations">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="theme" aria-label="Dark mode" title="Dark mode">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M21.2 13A9.2 9.2 0 0 1 11 2.8 9.3 9.3 0 1 0 21.2 13Z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <div class="hero">
-      <div class="wrap">
-        <h1>TSim Lab, IIT Roorkee</h1>
-        <p>TSim Lab is a transport research lab in the Transportation Engineering Group, Department of Civil Engineering, Indian Institute of Technology Roorkee. It is led by Dr. Amit Agarwal.</p>
-        <p>We study how people and vehicles move through Indian cities, using simulation, field data and sensing, and we publish software and data from that work.</p>
-        <div class="btn-row">
-          <a class="btn" href="https://github.com/tsim-iitr">Our code on GitHub</a>
-          <a class="btn secondary" href="https://faculty.iitr.ac.in/~amitfce/">Projects, publications and team</a>
+      <canvas aria-hidden="true"></canvas>
+      <div class="intro wrap">
+        <div class="copy">
+          <div class="group" aria-hidden="true">Transportation Engineering Group</div>
+          <h1>TSim Lab, <span class="gradient">IIT Roorkee</span></h1>
+          <div class="focus" aria-hidden="true"><span></span></div>
+          <p>TSim Lab is a transport research lab in the Transportation Engineering Group, Department of Civil Engineering, Indian Institute of Technology Roorkee. It is led by Dr. Amit Agarwal.</p>
+          <p>We study how people and vehicles move through Indian cities, using simulation, field data and sensing, and we publish software and data from that work.</p>
+          <div class="btn-row">
+            <a class="btn" href="https://github.com/tsim-iitr">
+              <svg aria-hidden="true" width="20" height="20" fill="currentColor"><use href="#github"/></svg>
+              Our code on GitHub
+            </a>
+            <a class="btn secondary" href="https://faculty.iitr.ac.in/~amitfce/">
+              Projects, publications and team
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="portrait">
+            <img src="assets/interchange.webp" alt="" width="900" height="900" fetchpriority="high">
+          </div>
+          <div class="orbit">
+            <span><svg class="icon" aria-hidden="true"><use href="#bus"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="#route"/></svg></span>
+            <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 10 2-5q.4-1 1.6-1h8.8Q17.6 4 18 5l2 5m-16 0h16l2 3v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4ZM5 18v2m14-2v2M6 14h2m8 0h2"/></svg></span>
+          </div>
         </div>
       </div>
+      <button class="scroll" type="button" aria-label="Scroll to What we do" hidden></button>
     </div>
 
     <div class="wrap">
-      <section id="work">
-        <h2>What we do</h2>
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title">What we <span class="gradient">do</span></h2>
         <p class="sub">The main lines of work, with links to the code or project details for each.</p>
         <ul class="grid">
-          <li class="card">
+          <li class="card panel">
+            <div class="preview" aria-hidden="true">
+              <svg viewBox="0 0 220 96">
+                <path opacity=".4" d="M12 61h60l28-28h42l20-20h36M13 22h38l26 26h73l26 26h32M47 82h26l21-21h47l30-30h36"/>
+                <path d="M13 61h59l28-28h42l20-20h36M47 82h26l21-21h47l30-30h36" stroke-dasharray="3 6" class="flow"/>
+                <g fill="currentColor">
+                  <circle cx="51" cy="22" r="3"/><circle cx="85" cy="48" r="5"/>
+                  <circle cx="142" cy="33" r="4"/><circle cx="171" cy="31" r="3"/>
+                  <circle cx="94" cy="61" r="4"/><circle cx="154" cy="48" r="5"/><circle cx="176" cy="74" r="3"/>
+                </g>
+                <path d="M24 22h10m-1 39h6m73-28h11m-17 28h5m6-13h9m58 26h12" stroke-width="6" class="drive"/>
+              </svg>
+            </div>
             <h3>Agent-based transport simulation</h3>
             <p>Models and scenarios of Indian cities built on MATSim (Multi-Agent Transport Simulation).</p>
             <div class="links">
@@ -100,7 +120,15 @@
               <a href="https://github.com/tsim-iitr/matsim-Indian-scenarios">matsim-Indian-scenarios</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card panel">
+            <div class="preview" aria-hidden="true">
+              <svg viewBox="0 0 220 96">
+                <path d="M54 26V14h17m78 0h17v12M54 70v12h17m78 0h17V70"/>
+                <path opacity=".45" d="M8 65h65m74 0h65M8 45h47m110 0h47" stroke-dasharray="7 7"/>
+                <path d="M78 55v-9m64 0v9m-62-9 9-16q1-2 6-2h30q5 0 6 2l9 16m-62 0h64l6 7v11H72V53zM80 55h12m36 0h12M82 65v5h11v-5m34 0v5h11v-5"/>
+                <path stroke-width="3" class="scan" d="M61 48h98" opacity=".58"/>
+              </svg>
+            </div>
             <h3>Traffic data collection</h3>
             <p>Datasets and computer-vision methods for collecting traffic data.</p>
             <div class="links">
@@ -109,7 +137,18 @@
               <a href="https://github.com/tsim-iitr/Traffic-Eye">Traffic-Eye</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card panel">
+            <div class="preview" aria-hidden="true">
+              <svg viewBox="0 0 220 96">
+                <g opacity=".5" stroke-width="5">
+                  <path d="M28 70V53m12 17V30m12 40V43m12 27V22M156 70V38m12 32V20m12 50V48m12 22V31"/>
+                </g>
+                <path d="M97 17H86a4 4 0 0 0-4 4v57a4 4 0 0 0 4 4h48a4 4 0 0 0 4-4V21a4 4 0 0 0-4-4h-11"/>
+                <rect x="97" y="11" width="26" height="12" rx="3"/>
+                <path d="M93 37l3 3 6-7m-9 19 3 3 6-7m-9 19 3 3 6-7"/>
+                <path d="M111 37h16m-16 15h16m-16 15h10" class="trace"/>
+              </svg>
+            </div>
             <h3>Traffic surveys as a service</h3>
             <p>TSaaS, a web platform for traffic surveys.</p>
             <div class="links">
@@ -118,7 +157,16 @@
               <a href="https://github.com/tsim-iitr/tsaas-dashboard">tsaas-dashboard</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card panel">
+            <div class="preview" aria-hidden="true">
+              <svg viewBox="0 0 220 96">
+                <path opacity=".4" d="m10 54 24-29h49l20-18m28 80 24-27h50m-90-3-26 30H57M77 11l55 64m7-30 23 26h34"/>
+                <path class="flow" stroke-dasharray="5 6" d="M49 73h69a11 11 0 0 0 0-22H97a11 11 0 0 1 0-22h65"/>
+                <circle cx="171" cy="29" r="7"/>
+                <path d="M65 45c0 12-16 28-16 28S33 57 33 45a16 16 0 1 1 32 0Z"/>
+                <circle cx="49" cy="45" r="5" fill="currentColor"/>
+              </svg>
+            </div>
             <h3>Routing with congestion and emissions</h3>
             <p>Routing and travel-cost tools that take congestion and emissions into account.</p>
             <div class="links">
@@ -126,14 +174,35 @@
               <a href="https://github.com/tsim-iitr/Travel-Cost-API">Travel-Cost-API</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card panel">
+            <div class="preview" aria-hidden="true">
+              <svg viewBox="0 0 220 96">
+                <path opacity=".4" d="M46 18h-9v62h9m128-62h9v62h-9"/>
+                <path class="signal" d="M91 16q19-14 38 0m-32 6q13-10 26 0m-20 6q7-6 14 0"/>
+                <circle cx="110" cy="46" r="10"/>
+                <path d="M89 81a21 19 0 0 1 42 0Z"/>
+                <g opacity=".7">
+                  <circle cx="73" cy="40" r="8"/><circle cx="147" cy="40" r="8"/>
+                  <path d="M82 72H55a18 18 0 0 1 32-11m51 11h27a18 18 0 0 0-32-11"/>
+                </g>
+              </svg>
+            </div>
             <h3>Sensing for crowds and passengers</h3>
             <p>CrowdEye, a wireless embedded computer-vision system for crowd alert and management, and a wireless real-time passenger counting system for public transport.</p>
             <div class="links">
               <a href="https://faculty.iitr.ac.in/~amitfce/">Research projects</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card panel">
+            <div class="preview" aria-hidden="true">
+              <svg viewBox="0 0 220 96">
+                <path opacity=".55" d="M9 79h202M27 79V45h16v34m0-17h19v17m59 0V59h24v20m0-34h20v34m0-45V19h24v60m-43-27h5m6 0h1M34 53h2m139-23h5m-5 8h5m-5 8h5m-5 8h5"/>
+                <g class="breeze">
+                  <path d="M25 30h64a9 9 0 1 0-9-9M55 42h79a11 11 0 1 0-11-11M76 54h21a8 8 0 1 1-8 8"/>
+                  <path opacity=".5" d="M39 19h22m-51 23h6m92-2h8"/>
+                </g>
+              </svg>
+            </div>
             <h3>Air pollution and travel</h3>
             <p>Measuring travellers' exposure to air pollution and bringing air quality information into travel choices.</p>
             <div class="links">
@@ -143,34 +212,34 @@
         </ul>
       </section>
 
-      <section id="research">
-        <h2>Research areas</h2>
+      <section id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Research <span class="gradient">areas</span></h2>
         <p class="sub">Projects and publications in each area are listed on the <a href="https://faculty.iitr.ac.in/~amitfce/">lab's detailed page</a>.</p>
         <ul class="areas">
-          <li>Intelligent transportation systems</li>
-          <li>Public transport</li>
-          <li>Air pollution exposure</li>
-          <li>Active mobility</li>
-          <li>Travel demand modelling</li>
-          <li>Multi-agent transport simulation</li>
-          <li>Shared mobility</li>
+          <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="m8 6 8-1M6 8l5 9m7-10-5 10"/></svg>Intelligent transportation systems</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#bus"/></svg>Public transport</li>
+          <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h9a3 3 0 1 1-3 3"/></svg>Air pollution exposure</li>
+          <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="m5.5 16.5 4-8h6l3 8m-3-8-1.2-4H11m-4 2h3m-1.5 0 3.5 10h-6.5l0 0m6.5 0 3.5-8"/></svg>Active mobility</li>
+          <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11v-7"/></svg>Travel demand modelling</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#route"/></svg>Multi-agent transport simulation</li>
+          <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1m0-16a3.5 3.5 0 0 1 0 7m2 2a6 6 0 0 1 4 6v1"/></svg>Shared mobility</li>
         </ul>
       </section>
 
-      <section id="contact">
-        <h2>Contact</h2>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title"><span class="gradient">Contact</span></h2>
         <p class="sub">For collaboration, data and openings in the lab.</p>
-        <div class="card">
+        <div class="details panel">
           <dl>
-            <dt>Lab head</dt>
+            <dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Lab head</dt>
             <dd>Dr. Amit Agarwal, Associate Professor, Department of Civil Engineering</dd>
-            <dt>Email</dt>
+            <dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</dt>
             <dd><a href="mailto:amitfce@iitr.ac.in">amitfce@iitr.ac.in</a>, <a href="mailto:amit.agarwal@ce.iitr.ac.in">amit.agarwal@ce.iitr.ac.in</a></dd>
-            <dt>Phone</dt>
+            <dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H3q-1 0-1 2a17 17 0 0 0 17 17q2 0 2-1v-4l-5-2-2 2a13 13 0 0 1-7-7l2-2-2-5Z"/></svg>Phone</dt>
             <dd>+91 1332 28 5441</dd>
-            <dt>Address</dt>
+            <dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>Address</dt>
             <dd>Room No. 320 A-B, Department of Civil Engineering, IIT Roorkee, Roorkee 247667, Uttarakhand, India</dd>
-            <dt>GitHub</dt>
+            <dt><svg aria-hidden="true" width="20" height="20" fill="currentColor"><use href="#github"/></svg>GitHub</dt>
             <dd><a href="https://github.com/tsim-iitr">github.com/tsim-iitr</a></dd>
           </dl>
         </div>
@@ -181,5 +250,8 @@
   <footer>
     <div class="wrap">TSim Lab, Department of Civil Engineering, Indian Institute of Technology Roorkee</div>
   </footer>
+  <button class="to-top" type="button" aria-label="Back to top" hidden>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+  </button>
 </body>
 </html>
