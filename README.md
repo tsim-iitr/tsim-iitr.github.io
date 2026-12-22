@@ -27,10 +27,7 @@ The site is a single page with no build step.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Page content, navigation and inline SVG illustrations |
-| `assets/site.css`, `assets/dark.css` | Layout, interactions and light and dark themes |
-| `assets/site.js` | Menu, theme and motion controls, scroll tracking and optional animation |
-| `assets/fonts/`, `assets/interchange.webp` | Local fonts and decorative hero image (see [credits](THIRD_PARTY.md)) |
+| `index.html` | All text and styling |
 | `assets/iitr-logo.jpg` | Logo shown in the header and browser tab |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
